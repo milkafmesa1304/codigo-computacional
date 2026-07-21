@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Sala 2 | Laboratorio del Pensamiento Computacional
+</title>
+
+
+<style>
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Courier New', monospace;
+
+}
+
+
+
+body{
+
+min-height:100vh;
+
+background:#020617;
+
+color:white;
+
+text-align:center;
+
+}
+
+
+
+
+
+.container{
+
+width:90%;
+
+max-width:1000px;
+
+margin:auto;
+
+padding:30px;
+
+}
+
+
+
+
+
+h1{
+
+font-size:42px;
+
+color:#00ff99;
+
+text-shadow:
+
+3px 0 red,
+
+-3px 0 blue;
+
+}
+
+
+
+
+
+.panel{
+
+
+background:rgba(0,20,40,.9);
+
+border:2px solid #00ff99;
+
+border-radius:20px;
+
+padding:30px;
+
+margin:25px auto;
+
+box-shadow:
+
+0 0 25px #00ff99;
+
+}
+
+
+
+
+
+h2{
+
+color:#ffcc00;
+
+margin-bottom:20px;
+
+}
+
+
+
+
+
+p{
+
+font-size:18px;
+
+line-height:1.7;
+
+}
+
+
+
+
+
+.nexus{
+
+
+background:#031b2e;
+
+border:2px solid #00b7ff;
+
+border-radius:15px;
+
+padding:20px;
+
+margin:20px;
+
+}
+
+
+
+
+
+button{
+
+
+width:80%;
+
+max-width:500px;
+
+padding:18px;
+
+margin:10px;
+
+border-radius:15px;
+
+border:2px solid #00ff99;
+
+background:#031b2e;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+
+}
+
+
+
+
+button:hover{
+
+
+background:#00ff99;
+
+color:black;
+
+transform:scale(1.03);
+
+
+}
+
+
+
+
+
+.correcta{
+
+
+background:#064e3b!important;
+
+border-color:#00ff99;
+
+
+}
+
+
+
+
+.incorrecta{
+
+
+background:#5f1111!important;
+
+border-color:red;
+
+
+}
+
+
+
+
+.mensaje{
+
+
+margin:20px;
+
+font-size:22px;
+
+font-weight:bold;
+
+
+}
+
+
+
+
+
+.oculto{
+
+
+display:none;
+
+
+}
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+<h1>
+
+🧠 LABORATORIO DEL PENSAMIENTO COMPUTACIONAL
+
+</h1>
+
+
+
+
+<div class="panel" id="inicio">
+
+
+<h2>
+
+🔓 Sala 2 desbloqueada
+
+</h2>
+
+
+
+<p>
+
+NEXUS necesita verificar que dominas los fundamentos del pensamiento computacional.
+
+Supera los retos para recuperar el segundo fragmento del código.
+
+</p>
+
+
+
+<div class="nexus">
+
+
+🤖 NEXUS:
+
+<br><br>
+
+"Un programador primero piensa, analiza y organiza antes de escribir código."
+
+</div>
+
+
+
+
+<button onclick="comenzar()">
+
+ENTRAR AL LABORATORIO
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- RETO 1 -->
+
+<div class="panel oculto" id="reto1">
+
+
+<h2>
+
+🧩 Reto 1
+
+</h2>
+
+
+
+<p>
+
+¿Qué pilar del pensamiento computacional permite eliminar información innecesaria y conservar solamente lo importante?
+
+</p>
+
+
+
+
+
+<button onclick="verificar(this,false)">
+
+A) Algoritmos
+
+</button>
+
+
+
+
+<button onclick="verificar(this,true)">
+
+B) Abstracción
+
+</button>
+
+
+
+
+
+<button onclick="verificar(this,false)">
+
+C) Variables
+
+</button>
+
+
+
+
+
+<button onclick="verificar(this,false)">
+
+D) Bucles
+
+</button>
+
+
+
+
+
+
+<div class="mensaje" id="mensaje1"></div>
+
+
+
+</div>
+
+<!-- ==========================
+        RETO 2
+=========================== -->
+
+
+<div class="panel oculto" id="reto2">
+
+
+<h2>
+
+💻 Reto 2: Pensamiento lógico
+
+</h2>
+
+
+
+<p>
+
+Antes de programar debemos organizar nuestras ideas.
+
+¿Cuál de estas acciones corresponde a la creación de un algoritmo?
+
+</p>
+
+
+
+
+
+<button onclick="verificar2(this,false)">
+
+A) Elegir colores para una aplicación
+
+</button>
+
+
+
+
+<button onclick="verificar2(this,true)">
+
+B) Crear una secuencia ordenada de pasos para resolver un problema
+
+</button>
+
+
+
+
+
+<button onclick="verificar2(this,false)">
+
+C) Cambiar el fondo de una página web
+
+</button>
+
+
+
+
+
+<button onclick="verificar2(this,false)">
+
+D) Encender la computadora
+
+</button>
+
+
+
+
+
+
+<div class="mensaje" id="mensaje2"></div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ==========================
+        CANDADO
+=========================== -->
+<!-- ==========================
+     ENTREGA DE CODIGO
+=========================== -->
+
+<div class="panel oculto" id="codigoNexus">
+
+
+<h2>
+
+🔑 CÓDIGO RECUPERADO
+
+</h2>
+
+
+<p>
+
+NEXUS ha generado el código de acceso para abrir la puerta.
+
+</p>
+
+
+<div style="
+font-size:45px;
+color:#00ff99;
+margin:25px;
+letter-spacing:10px;
+font-weight:bold;
+">
+
+42817
+
+</div>
+
+
+<p>
+
+Guarda este código. Lo necesitarás para desbloquear el laboratorio.
+
+</p>
+
+
+
+<button onclick="irCandado()">
+
+IR AL CANDADO 🔐
+
+</button>
+
+
+</div>
+
+<div class="panel oculto" id="candado">
+
+
+<h2>
+
+🔐 CANDADO DIGITAL NEXUS
+
+</h2>
+
+
+
+<p>
+
+Introduce el código obtenido después de completar los retos.
+
+</p>
+
+
+
+
+<div style="font-size:70px">
+
+🔒
+
+</div>
+
+
+
+
+
+<input 
+id="codigo"
+type="password"
+maxlength="5"
+placeholder="Código de 5 dígitos"
+style="
+padding:15px;
+width:80%;
+max-width:300px;
+font-size:20px;
+text-align:center;
+border-radius:10px;
+border:2px solid #00ff99;
+background:#031b2e;
+color:white;
+"
+>
+
+
+
+
+<br><br>
+
+
+
+<button onclick="comprobarCodigo()">
+
+ABRIR PUERTA
+
+</button>
+
+<button onclick="volverReto2()">
+
+⬅️ VOLVER AL RETO 2
+
+</button>
+
+
+<div class="mensaje" id="mensajeCodigo"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- ==========================
+        FINAL
+=========================== -->
+
+
+<div class="panel oculto" id="final">
+
+
+<h2>
+
+🎉 SALA 2 COMPLETADA
+
+</h2>
+
+
+
+<p>
+
+Has demostrado dominar los fundamentos del pensamiento computacional.
+
+</p>
+
+
+
+
+<div style="font-size:90px">
+
+🏅
+
+</div>
+
+
+
+
+<h2 style="color:#00ff99">
+
+Arquitecto del Pensamiento Computacional
+
+</h2>
+
+
+
+<p>
+
++150 puntos obtenidos
+
+</p>
+
+
+
+<button onclick="volverMapa()">
+
+VOLVER AL MAPA
+
+</button>
+
+
+
+</div>
+
+<script>
+
+
+// ==========================
+// INICIAR SALA
+// ==========================
+
+
+function comenzar(){
+
+
+document.getElementById("inicio").classList.add("oculto");
+
+
+document.getElementById("reto1").classList.remove("oculto");
+
+
+}
+
+
+
+// ==========================
+// RETO 1
+// ==========================
+
+
+function verificar(boton, correcta){
+
+
+
+let mensaje =
+document.getElementById("mensaje1");
+
+
+
+if(correcta){
+
+
+boton.classList.add("correcta");
+
+
+
+mensaje.innerHTML=
+
+"✅ Correcto. La abstracción permite conservar lo importante y eliminar detalles innecesarios.";
+
+
+
+setTimeout(function(){
+
+
+document.getElementById("reto1").classList.add("oculto");
+
+
+document.getElementById("reto2").classList.remove("oculto");
+
+
+
+},2000);
+
+
+
+}
+
+else{
+
+
+boton.classList.add("incorrecta");
+
+
+
+mensaje.innerHTML=
+
+"❌ Respuesta incorrecta. Analiza nuevamente e intenta otra opción.";
+
+
+
+setTimeout(function(){
+
+
+boton.classList.remove("incorrecta");
+
+
+},1000);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+// ==========================
+// RETO 2
+// ==========================
+
+
+function verificar2(boton, correcta){
+
+
+
+let mensaje =
+document.getElementById("codigoNexus")
+.classList.remove("oculto");
+
+
+if(correcta){
+
+
+boton.classList.add("correcta");
+
+
+
+mensaje.innerHTML=
+
+"✅ Excelente. Un algoritmo organiza pasos ordenados para resolver problemas.";
+
+
+
+
+setTimeout(function(){
+
+
+document.getElementById("reto2").classList.add("oculto");
+
+
+document.getElementById("candado").classList.remove("oculto");
+
+
+
+},2000);
+
+
+
+}
+
+
+else{
+
+
+boton.classList.add("incorrecta");
+
+
+mensaje.innerHTML=
+
+"❌ Incorrecto. Intenta nuevamente.";
+
+
+
+setTimeout(function(){
+
+
+boton.classList.remove("incorrecta");
+
+
+},1000);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+// ==========================
+// CANDADO
+// ==========================
+
+
+
+function comprobarCodigo(){
+
+
+
+let codigo =
+
+document.getElementById("codigo").value;
+
+
+
+let mensaje =
+
+document.getElementById("mensajeCodigo");
+
+
+
+
+
+if(codigo==="42817"){
+
+
+
+mensaje.innerHTML=
+
+"🚪 ACCESO AUTORIZADO. Puerta abierta.";
+
+
+
+mensaje.style.color="#00ff99";
+
+
+
+
+
+// Guardar progreso
+
+
+localStorage.setItem(
+
+"sala2",
+
+"completa"
+
+);
+
+
+
+
+
+let puntos =
+
+Number(localStorage.getItem("puntos") || 100);
+
+
+
+localStorage.setItem(
+
+"puntos",
+
+puntos + 150
+
+);
+
+
+
+
+
+
+setTimeout(function(){
+
+
+document.getElementById("candado").classList.add("oculto");
+
+
+document.getElementById("final").classList.remove("oculto");
+
+
+
+},2000);
+
+
+
+}
+
+
+
+else{
+
+
+mensaje.innerHTML=
+
+"🔴 Código incorrecto. Vuelve a intentarlo.";
+
+
+
+mensaje.style.color="red";
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+// ==========================
+// VOLVER AL MAPA
+// ==========================
+
+function irCandado(){
+
+document.getElementById("codigoNexus")
+.classList.add("oculto");
+
+
+document.getElementById("candado")
+.classList.remove("oculto");
+
+
+}
+
+function volverMapa(){
+
+
+localStorage.setItem(
+"regresoMapa",
+"true"
+);
+
+
+
+window.location.href="../index.html";
+
+
+}
+
+// ==========================
+// VOLVER AL RETO 2
+// ==========================
+
+
+function volverReto2(){
+
+
+document.getElementById("candado")
+.classList.add("oculto");
+
+
+document.getElementById("reto2")
+.classList.remove("oculto");
+
+
+}
+
+
+
+
+
+
+
+// ==========================
+// PARTICULAS DIGITALES
+// ==========================
+
+
+const canvas=
+
+document.createElement("canvas");
+
+
+
+document.body.appendChild(canvas);
+
+
+
+const ctx=
+
+canvas.getContext("2d");
+
+
+
+canvas.style.position="fixed";
+
+canvas.style.top="0";
+
+canvas.style.left="0";
+
+canvas.style.zIndex="-1";
+
+canvas.style.width="100%";
+
+canvas.style.height="100%";
+
+
+
+
+
+function ajustarCanvas(){
+
+
+canvas.width=window.innerWidth;
+
+
+canvas.height=window.innerHeight;
+
+
+
+}
+
+
+
+ajustarCanvas();
+
+
+
+window.addEventListener(
+
+"resize",
+
+ajustarCanvas
+
+);
+
+
+
+
+
+let particulas=[];
+
+
+
+
+for(let i=0;i<80;i++){
+
+
+particulas.push({
+
+
+x:Math.random()*canvas.width,
+
+
+y:Math.random()*canvas.height,
+
+
+r:Math.random()*2+1,
+
+
+dx:(Math.random()-.5)*0.5,
+
+
+dy:(Math.random()-.5)*0.5
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+function animarParticulas(){
+
+
+
+ctx.clearRect(
+
+0,
+
+0,
+
+canvas.width,
+
+canvas.height
+
+);
+
+
+
+ctx.fillStyle="#00ff99";
+
+
+
+
+
+particulas.forEach(function(p){
+
+
+
+ctx.beginPath();
+
+
+
+ctx.arc(
+
+p.x,
+
+p.y,
+
+p.r,
+
+0,
+
+Math.PI*2
+
+);
+
+
+
+ctx.fill();
+
+
+
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+
+
+
+if(p.x<0 || p.x>canvas.width)
+
+p.dx*=-1;
+
+
+
+if(p.y<0 || p.y>canvas.height)
+
+p.dy*=-1;
+
+
+
+});
+
+
+
+
+requestAnimationFrame(animarParticulas);
+
+
+
+}
+
+
+
+
+animarParticulas();
+
+
+
+</script>
+
+
+</body>
+
+</html>
