@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Escape Room | Código Computacional
+</title>
+
+
+<style>
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+font-family:'Courier New', monospace;
+
+}
+
+
+
+body{
+
+min-height:100vh;
+
+background:#020617;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+
+
+
+
+canvas{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+z-index:-1;
+
+}
+
+
+
+
+
+/* ======================
+   CARGA INICIAL
+====================== */
+
+
+#loader{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:#020617;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:9999;
+
+}
+
+
+
+.loader-box{
+
+text-align:center;
+
+border:2px solid #00ff99;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 0 30px #00ff99;
+
+}
+
+
+
+.loader-box h1{
+
+color:#00ff99;
+
+font-size:40px;
+
+text-shadow:0 0 15px #00ff99;
+
+}
+
+
+
+.barra{
+
+width:300px;
+
+height:15px;
+
+border:1px solid #00ff99;
+
+margin:20px auto;
+
+}
+
+
+
+.progreso{
+
+height:100%;
+
+width:0%;
+
+background:#00ff99;
+
+animation:cargar 3s forwards;
+
+}
+
+
+
+@keyframes cargar{
+
+100%{
+
+width:100%;
+
+}
+
+}
+
+
+
+
+
+/* ======================
+   CONTENEDOR
+====================== */
+
+
+.container{
+
+width:90%;
+
+max-width:1000px;
+
+margin:auto;
+
+text-align:center;
+
+padding:30px;
+
+}
+
+
+
+
+
+/* ======================
+   LOGO
+====================== */
+
+
+.logo img{
+
+width:120px;
+
+margin:15px;
+
+filter:
+
+drop-shadow(0 0 20px #00ff99);
+
+}
+
+
+
+
+
+/* ======================
+   TITULO
+====================== */
+
+
+.titulo{
+
+
+font-size:55px;
+
+color:#00ff99;
+
+text-shadow:
+
+3px 0 red,
+
+-3px 0 blue;
+
+}
+
+
+
+.subtitulo{
+
+font-size:20px;
+
+margin:15px;
+
+}
+
+
+
+
+
+/* ======================
+ TARJETAS
+====================== */
+
+
+.card{
+
+
+background:rgba(0,20,40,.9);
+
+border:2px solid #00ff99;
+
+border-radius:20px;
+
+padding:30px;
+
+margin:25px auto;
+
+box-shadow:
+
+0 0 30px #00ff99;
+
+}
+
+
+
+
+
+.card h2{
+
+color:#ffcc00;
+
+margin-bottom:20px;
+
+}
+
+
+
+
+
+.card p{
+
+line-height:1.8;
+
+font-size:18px;
+
+}
+
+
+
+
+
+/* ======================
+ PERFIL DOCENTE
+====================== */
+
+
+.perfil{
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:25px;
+
+margin:30px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+
+.perfil img{
+
+
+width:140px;
+
+height:140px;
+
+border-radius:50%;
+
+border:3px solid #00ff99;
+
+box-shadow:
+
+0 0 25px #00ff99;
+
+object-fit:cover;
+
+}
+
+
+
+
+
+.datos{
+
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+
+
+.datos div{
+
+
+background:#031b2e;
+
+padding:15px;
+
+border-radius:10px;
+
+border:1px solid #00b7ff;
+
+}
+
+
+
+
+
+/* ======================
+ BOTONES
+====================== */
+
+
+button{
+
+
+padding:18px 40px;
+
+background:#00ff99;
+
+color:black;
+
+font-size:20px;
+
+font-weight:bold;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+margin:20px;
+
+box-shadow:
+
+0 0 20px #00ff99;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+
+transform:scale(1.05);
+
+
+}
+
+
+
+
+/* ======================
+ MAPA
+====================== */
+
+
+#mapa{
+
+display:none;
+
+}
+
+
+
+
+.mapa{
+
+
+display:grid;
+
+grid-template-columns:
+
+repeat(3,1fr);
+
+gap:20px;
+
+}
+
+
+
+
+.sala{
+
+
+background:#031b2e;
+
+border:2px solid #00ff99;
+
+border-radius:15px;
+
+padding:25px;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:
+
+0 0 15px #00ff99;
+
+}
+
+
+
+
+.sala:hover{
+
+
+transform:translateY(-8px);
+
+background:#064e3b;
+
+
+}
+
+
+
+
+
+.bloqueada{
+
+
+opacity:.5;
+
+border-color:red;
+
+box-shadow:
+
+0 0 15px red;
+
+}
+
+
+
+
+.lock{
+
+font-size:40px;
+
+}
+
+
+
+
+@media(max-width:700px){
+
+
+.titulo{
+
+font-size:35px;
+
+}
+
+
+.mapa{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<canvas id="particles"></canvas>
+
+
+
+<!-- ======================
+      LOADER
+====================== -->
+
+
+<div id="loader">
+
+
+<div class="loader-box">
+
+
+<h1>
+NEXUS SYSTEM
+</h1>
+
+
+<p>
+INICIALIZANDO ENTORNO EDUCATIVO...
+</p>
+
+
+<div class="barra">
+
+<div class="progreso"></div>
+
+</div>
+
+
+<p>
+ACCESSING CODE...
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<main class="container">
+
+
+
+<div class="logo">
+
+<img src="assets/img/minerd.png"
+alt="MINERD">
+
+</div>
+
+
+
+
+
+<h1 class="titulo">
+
+🔐 CÓDIGO COMPUTACIONAL
+
+</h1>
+
+
+
+
+<h2>
+
+ESCAPE ROOM DIGITAL
+
+</h2>
+
+
+
+
+<p class="subtitulo">
+
+"La misión para recuperar el núcleo digital perdido"
+
+</p>
+
+<!-- ======================
+      PRESENTACIÓN
+====================== -->
+
+
+<section class="card">
+
+
+<h2>
+
+⚠️ SISTEMA NEXUS COMPROMETIDO
+
+</h2>
+
+
+
+<p>
+
+Una falla desconocida fragmentó el código principal
+de la inteligencia artificial educativa NEXUS.
+
+</p>
+
+
+
+<br>
+
+
+<p>
+
+Los Guardianes del Código deberán superar seis salas
+con retos de programación para recuperar los fragmentos
+perdidos y restaurar el sistema.
+
+</p>
+
+
+
+<div class="perfil">
+
+
+
+<img src="assets/img/docente.png"
+alt="Docente">
+
+
+
+<div>
+
+
+<h2>
+👩‍🏫 DOCENTE
+</h2>
+
+
+
+<p>
+
+<strong>
+Milka Mesa
+</strong>
+
+</p>
+
+
+<p>
+
+🇩🇴 Recurso alineado al currículo MINERD
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="datos">
+
+
+
+<div>
+
+💻 Área:
+
+<br>
+
+Pensamiento Computacional
+y Programación Básica
+
+</div>
+
+
+
+
+<div>
+
+🎓 Nivel:
+
+<br>
+
+4to de Secundaria
+
+</div>
+
+
+
+
+
+<div>
+
+🧩 Tema:
+
+<br>
+
+Introducción a la programación
+mediante bucles
+
+</div>
+
+
+
+</div>
+
+
+
+
+<button onclick="iniciarMision()">
+
+🚀 INICIAR MISIÓN
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ======================
+          MAPA
+====================== -->
+
+
+<section id="mapa">
+
+
+
+<h1 class="titulo">
+
+🗺️ MAPA NEXUS
+
+</h1>
+
+
+
+
+<p>
+
+Recupera todos los fragmentos del código.
+
+</p>
+
+
+
+
+
+
+<div class="mapa">
+
+
+
+
+
+
+
+<!-- SALA 1 -->
+
+
+<div class="sala" id="sala1"
+onclick="abrirSala(1)">
+
+
+
+<div class="lock">
+
+🔓
+
+</div>
+
+
+
+<h2>
+
+Sala 1
+
+</h2>
+
+
+<p>
+
+Algoritmos
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SALA 2 -->
+
+
+<div class="sala bloqueada" id="sala2">
+
+
+
+<div class="lock">
+
+🔒
+
+</div>
+
+
+
+<h2>
+
+Sala 2
+
+</h2>
+
+
+<p>
+
+Pensamiento computacional
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SALA 3 -->
+
+
+<div class="sala bloqueada" id="sala3">
+
+
+
+<div class="lock">
+
+🔒
+
+</div>
+
+
+
+<h2>
+
+Sala 3
+
+</h2>
+
+
+<p>
+
+Variables y datos
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SALA 4 -->
+
+
+<div class="sala bloqueada" id="sala4">
+
+
+
+<div class="lock">
+
+🔒
+
+</div>
+
+
+
+<h2>
+
+Sala 4
+
+</h2>
+
+
+<p>
+
+Condicionales
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SALA 5 -->
+
+
+<div class="sala bloqueada" id="sala5">
+
+
+
+<div class="lock">
+
+🔒
+
+</div>
+
+
+
+<h2>
+
+Sala 5
+
+</h2>
+
+
+<p>
+
+Bucles
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SALA 6 -->
+
+
+<div class="sala bloqueada" id="sala6">
+
+
+
+<div class="lock">
+
+🔒
+
+</div>
+
+
+
+<h2>
+
+Sala 6
+
+</h2>
+
+
+<p>
+
+Código Maestro NEXUS
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+</section>
+
+<script>
+
+
+// ==========================
+// CERRAR LOADER
+// ==========================
+
+
+setTimeout(function(){
+
+
+document.getElementById("loader")
+.style.display="none";
+
+
+},3200);
+
+
+
+
+
+
+
+// ==========================
+// INICIAR MISIÓN
+// ==========================
+
+
+function iniciarMision(){
+
+
+
+document.querySelector(".card")
+.style.display="none";
+
+
+
+document.getElementById("mapa")
+.style.display="block";
+
+
+
+actualizarMapa();
+
+
+
+}
+
+
+
+// ==========================
+// MOSTRAR MAPA AL REGRESAR DE UNA SALA
+// ==========================
+
+window.onload=function(){
+
+
+if(localStorage.getItem("regresoMapa")=="true"){
+
+
+localStorage.removeItem("regresoMapa");
+
+
+
+document.querySelector(".card")
+.style.display="none";
+
+
+
+document.getElementById("mapa")
+.style.display="block";
+
+
+
+actualizarMapa();
+
+
+
+}
+
+
+};
+
+
+
+
+
+// ==========================
+// ABRIR SALAS
+// ==========================
+
+
+function abrirSala(numero){
+
+
+
+let sala=document.getElementById(
+"sala"+numero
+);
+
+
+
+if(!sala.classList.contains("bloqueada")){
+
+
+window.location.href=
+"salas/sala"+numero+".html";
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ==========================
+// ACTUALIZAR MAPA
+// ==========================
+
+
+function actualizarMapa(){
+
+
+
+if(localStorage.getItem("sala1")=="completa"){
+
+
+desbloquearSala(2);
+
+
+}
+
+
+
+if(localStorage.getItem("sala2")=="completa"){
+
+
+desbloquearSala(3);
+
+
+}
+
+
+
+if(localStorage.getItem("sala3")=="completa"){
+
+
+desbloquearSala(4);
+
+
+}
+
+
+
+if(localStorage.getItem("sala4")=="completa"){
+
+
+desbloquearSala(5);
+
+
+}
+
+
+
+if(localStorage.getItem("sala5")=="completa"){
+
+
+desbloquearSala(6);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+// ==========================
+// DESBLOQUEAR SALA
+// ==========================
+
+
+function desbloquearSala(numero){
+
+
+
+let sala=document.getElementById(
+"sala"+numero
+);
+
+
+
+if(sala){
+
+
+
+sala.classList.remove("bloqueada");
+
+
+
+let candado =
+sala.querySelector(".lock");
+
+
+
+if(candado){
+
+
+candado.innerHTML="🔓";
+
+
+}
+
+
+
+sala.onclick=function(){
+
+
+abrirSala(numero);
+
+
+};
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ==========================
+// PARTICULAS DIGITALES
+// ==========================
+
+
+const canvas =
+document.getElementById("particles");
+
+
+
+const ctx =
+canvas.getContext("2d");
+
+
+
+function ajustarCanvas(){
+
+
+canvas.width =
+window.innerWidth;
+
+
+canvas.height =
+window.innerHeight;
+
+
+}
+
+
+
+ajustarCanvas();
+
+
+
+window.addEventListener(
+"resize",
+ajustarCanvas
+);
+
+
+
+
+
+
+let particulas=[];
+
+
+
+for(let i=0;i<100;i++){
+
+
+
+particulas.push({
+
+
+x:Math.random()*canvas.width,
+
+
+y:Math.random()*canvas.height,
+
+
+r:Math.random()*2+1,
+
+
+dx:(Math.random()-0.5),
+
+
+dy:(Math.random()-0.5)
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+
+
+function animar(){
+
+
+
+ctx.clearRect(
+
+0,
+
+0,
+
+canvas.width,
+
+canvas.height
+
+);
+
+
+
+
+
+ctx.fillStyle="#00ff99";
+
+
+
+
+
+particulas.forEach(function(p){
+
+
+
+ctx.beginPath();
+
+
+
+ctx.arc(
+
+p.x,
+
+p.y,
+
+p.r,
+
+0,
+
+Math.PI*2
+
+);
+
+
+
+ctx.fill();
+
+
+
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+
+
+
+
+if(p.x<0 || p.x>canvas.width){
+
+p.dx*=-1;
+
+}
+
+
+
+if(p.y<0 || p.y>canvas.height){
+
+p.dy*=-1;
+
+}
+
+
+
+});
+
+
+
+requestAnimationFrame(animar);
+
+
+}
+
+
+
+animar();
+
+
+
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

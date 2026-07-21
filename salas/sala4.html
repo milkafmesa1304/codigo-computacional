@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Sala 4 | Núcleo de Decisiones
+</title>
+
+
+<style>
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+font-family:'Courier New', monospace;
+
+}
+
+
+
+body{
+
+min-height:100vh;
+
+background:#020617;
+
+color:white;
+
+text-align:center;
+
+}
+
+
+
+
+.container{
+
+width:90%;
+
+max-width:1000px;
+
+margin:auto;
+
+padding:30px;
+
+}
+
+
+
+
+h1{
+
+font-size:42px;
+
+color:#00ff99;
+
+text-shadow:
+
+3px 0 red,
+
+-3px 0 blue;
+
+}
+
+
+
+
+.panel{
+
+
+background:rgba(0,20,40,.9);
+
+border:2px solid #00ff99;
+
+border-radius:20px;
+
+padding:30px;
+
+margin:25px auto;
+
+box-shadow:
+
+0 0 25px #00ff99;
+
+}
+
+
+
+
+
+h2{
+
+color:#ffcc00;
+
+margin-bottom:20px;
+
+}
+
+
+
+
+
+p{
+
+font-size:18px;
+
+line-height:1.7;
+
+}
+
+
+
+
+
+.nexus{
+
+
+background:#031b2e;
+
+border:2px solid #00b7ff;
+
+border-radius:15px;
+
+padding:20px;
+
+margin:20px;
+
+
+box-shadow:
+
+0 0 15px #00b7ff;
+
+
+}
+
+
+
+
+
+button{
+
+
+width:80%;
+
+max-width:500px;
+
+padding:18px;
+
+margin:10px;
+
+border-radius:15px;
+
+border:2px solid #00ff99;
+
+background:#031b2e;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.3s;
+
+
+}
+
+
+
+
+
+button:hover{
+
+
+background:#00ff99;
+
+color:black;
+
+transform:scale(1.03);
+
+
+}
+
+
+
+
+.correcta{
+
+
+background:#064e3b!important;
+
+border-color:#00ff99!important;
+
+
+}
+
+
+
+
+.incorrecta{
+
+
+background:#5f1111!important;
+
+border-color:red!important;
+
+
+}
+
+
+
+
+.mensaje{
+
+
+margin:20px;
+
+font-size:22px;
+
+font-weight:bold;
+
+
+}
+
+
+
+
+
+.oculto{
+
+display:none;
+
+}
+
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="container">
+
+
+
+
+
+<h1>
+
+⚡ NÚCLEO DE DECISIONES
+
+</h1>
+
+
+
+
+
+<!-- INICIO -->
+
+<div class="panel" id="inicio">
+
+
+<h2>
+
+🔓 Sala 4 desbloqueada
+
+</h2>
+
+
+
+<p>
+
+NEXUS ha detectado un módulo de inteligencia bloqueado.
+
+Para avanzar debes demostrar que comprendes cómo los programas toman decisiones.
+
+</p>
+
+
+
+
+<div class="nexus">
+
+
+🤖 NEXUS:
+
+<br><br>
+
+"Los programas inteligentes necesitan evaluar condiciones y elegir diferentes caminos."
+
+</div>
+
+
+
+
+<button onclick="comenzar()">
+
+ENTRAR AL NÚCLEO
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- RETO 1 -->
+
+<div class="panel oculto" id="reto1">
+
+
+<h2>
+
+🧠 Reto 1: La decisión del programa
+
+</h2>
+
+
+
+
+<p>
+
+¿Qué estructura permite que un programa ejecute una acción dependiendo de una condición?
+
+</p>
+
+
+
+
+
+
+
+<button onclick="verificar(this,false)">
+
+A) Variable
+
+</button>
+
+
+
+
+
+
+<button onclick="verificar(this,true)">
+
+B) Condicional (if / else)
+
+</button>
+
+
+
+
+
+
+
+<button onclick="verificar(this,false)">
+
+C) Comentario
+
+</button>
+
+
+
+
+
+
+
+<button onclick="verificar(this,false)">
+
+D) Archivo
+
+</button>
+
+
+
+
+
+
+
+<div class="mensaje" id="mensaje1"></div>
+
+
+
+</div>
+
+<!-- ==========================
+        RETO 2
+=========================== -->
+
+
+<div class="panel oculto" id="reto2">
+
+
+<h2>
+
+💻 Reto 2: Analiza la decisión
+
+</h2>
+
+
+
+
+<p>
+
+Observa el siguiente código:
+
+</p>
+
+
+
+
+<div class="nexus">
+
+
+let edad = 18;
+
+<br><br>
+
+if(edad >= 18){
+
+<br>
+
+&nbsp;&nbsp;console.log("Puede entrar");
+
+<br>
+
+}else{
+
+<br>
+
+&nbsp;&nbsp;console.log("No puede entrar");
+
+<br>
+
+}
+
+</div>
+
+
+
+
+
+<p>
+
+¿Qué mensaje mostrará el programa?
+
+</p>
+
+
+
+
+
+
+
+<button onclick="verificar2(this,true)">
+
+A) Puede entrar
+
+</button>
+
+
+
+
+
+
+
+<button onclick="verificar2(this,false)">
+
+B) No puede entrar
+
+</button>
+
+
+
+
+
+
+
+<button onclick="verificar2(this,false)">
+
+C) Error de programación
+
+</button>
+
+
+
+
+
+
+
+<button onclick="verificar2(this,false)">
+
+D) No muestra nada
+
+</button>
+
+
+
+
+
+
+
+<div class="mensaje" id="mensaje2"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ==========================
+        CODIGO RECUPERADO
+=========================== -->
+
+
+<div class="panel oculto" id="codigoNexus">
+
+
+
+<h2>
+
+🔑 CÓDIGO RECUPERADO
+
+</h2>
+
+
+
+
+<p>
+
+Excelente trabajo.
+
+Has activado el módulo de decisiones de NEXUS.
+
+</p>
+
+
+
+
+<div style="
+
+font-size:45px;
+
+color:#00ff99;
+
+margin:25px;
+
+letter-spacing:10px;
+
+font-weight:bold;
+
+">
+
+91462
+
+</div>
+
+
+
+
+
+<p>
+
+Guarda este código para desbloquear la siguiente puerta.
+
+</p>
+
+
+
+
+
+<button onclick="irCandado()">
+
+IR AL CANDADO 🔐
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- ==========================
+        CANDADO
+=========================== -->
+
+
+<div class="panel oculto" id="candado">
+
+
+
+<h2>
+
+🔐 CANDADO DIGITAL NEXUS
+
+</h2>
+
+
+
+
+<p>
+
+Introduce el código recuperado.
+
+</p>
+
+
+
+
+
+<div style="font-size:70px">
+
+🔒
+
+</div>
+
+
+
+
+
+
+
+<input 
+id="codigo"
+type="password"
+maxlength="5"
+placeholder="Código de 5 dígitos"
+style="
+padding:15px;
+width:80%;
+max-width:300px;
+font-size:20px;
+text-align:center;
+border-radius:10px;
+border:2px solid #00ff99;
+background:#031b2e;
+color:white;
+"
+>
+
+
+
+
+<br><br>
+
+
+
+
+
+<button onclick="comprobarCodigo()">
+
+ABRIR PUERTA
+
+</button>
+
+
+
+
+
+
+
+<button onclick="volverReto2()">
+
+⬅️ VOLVER AL RETO 2
+
+</button>
+
+
+
+
+
+
+
+<div class="mensaje" id="mensajeCodigo"></div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ==========================
+        FINAL
+=========================== -->
+
+
+<div class="panel oculto" id="final">
+
+
+
+<h2>
+
+🎉 SALA 4 COMPLETADA
+
+</h2>
+
+
+
+
+<p>
+
+Has demostrado dominar las estructuras condicionales y la lógica de decisiones.
+
+</p>
+
+
+
+
+
+<div style="font-size:90px">
+
+🏅
+
+</div>
+
+
+
+
+
+<h2 style="color:#00ff99">
+
+Maestro de las Decisiones
+
+</h2>
+
+
+
+
+
+<p>
+
++150 puntos obtenidos
+
+</p>
+
+
+
+
+
+
+
+<button onclick="volverMapa()">
+
+VOLVER AL MAPA
+
+</button>
+
+
+
+
+
+</div>
+
+<script>
+
+
+// ==========================
+// INICIAR SALA
+// ==========================
+
+
+function comenzar(){
+
+
+document.getElementById("inicio")
+.classList.add("oculto");
+
+
+
+document.getElementById("reto1")
+.classList.remove("oculto");
+
+
+
+}
+
+
+
+
+
+
+
+// ==========================
+// RETO 1
+// ==========================
+
+
+function verificar(boton, correcta){
+
+
+
+let mensaje = 
+document.getElementById("mensaje1");
+
+
+
+if(correcta){
+
+
+
+boton.classList.add("correcta");
+
+
+
+mensaje.innerHTML =
+
+
+"✅ Correcto. Las estructuras condicionales permiten que un programa tome decisiones.";
+
+
+
+setTimeout(function(){
+
+
+
+document.getElementById("reto1")
+.classList.add("oculto");
+
+
+
+document.getElementById("reto2")
+.classList.remove("oculto");
+
+
+
+},2000);
+
+
+
+}
+
+else{
+
+
+
+boton.classList.add("incorrecta");
+
+
+
+mensaje.innerHTML =
+
+
+"❌ Incorrecto. Piensa en qué elemento permite evaluar una condición.";
+
+
+
+setTimeout(function(){
+
+
+
+boton.classList.remove("incorrecta");
+
+
+
+},1000);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+// ==========================
+// RETO 2
+// ==========================
+
+
+function verificar2(boton, correcta){
+
+
+
+let mensaje =
+
+document.getElementById("mensaje2");
+
+
+
+
+if(correcta){
+
+
+
+boton.classList.add("correcta");
+
+
+
+mensaje.innerHTML =
+
+
+"✅ Excelente. Como edad es 18, la condición se cumple y aparece 'Puede entrar'.";
+
+
+
+
+setTimeout(function(){
+
+
+
+document.getElementById("reto2")
+.classList.add("oculto");
+
+
+
+document.getElementById("codigoNexus")
+.classList.remove("oculto");
+
+
+
+},2000);
+
+
+
+}
+
+
+
+else{
+
+
+
+boton.classList.add("incorrecta");
+
+
+
+mensaje.innerHTML =
+
+
+"❌ Incorrecto. Revisa el valor de la variable edad.";
+
+
+
+setTimeout(function(){
+
+
+
+boton.classList.remove("incorrecta");
+
+
+
+},1000);
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+// ==========================
+// IR AL CANDADO
+// ==========================
+
+
+function irCandado(){
+
+
+
+document.getElementById("codigoNexus")
+.classList.add("oculto");
+
+
+
+document.getElementById("candado")
+.classList.remove("oculto");
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+// ==========================
+// COMPROBAR CODIGO
+// ==========================
+
+
+function comprobarCodigo(){
+
+
+
+let codigo =
+
+document.getElementById("codigo").value;
+
+
+
+let mensaje =
+
+document.getElementById("mensajeCodigo");
+
+
+
+
+
+if(codigo==="91462"){
+
+
+
+mensaje.innerHTML =
+
+
+"🚪 ACCESO AUTORIZADO. Núcleo de decisiones desbloqueado.";
+
+
+
+mensaje.style.color="#00ff99";
+
+
+
+
+
+// Guardar progreso
+
+
+localStorage.setItem(
+
+"sala4",
+
+"completa"
+
+);
+
+
+
+
+
+
+let puntos =
+
+Number(localStorage.getItem("puntos") || 400);
+
+
+
+localStorage.setItem(
+
+"puntos",
+
+puntos + 150
+
+);
+
+
+
+
+
+
+
+setTimeout(function(){
+
+
+
+document.getElementById("candado")
+.classList.add("oculto");
+
+
+
+document.getElementById("final")
+.classList.remove("oculto");
+
+
+
+},2000);
+
+
+
+
+
+}
+
+else{
+
+
+
+mensaje.innerHTML =
+
+
+"🔴 Código incorrecto. Intenta nuevamente.";
+
+
+
+mensaje.style.color="red";
+
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+
+// ==========================
+// VOLVER AL RETO 2
+// ==========================
+
+
+function volverReto2(){
+
+
+
+document.getElementById("candado")
+.classList.add("oculto");
+
+
+
+document.getElementById("reto2")
+.classList.remove("oculto");
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ==========================
+// VOLVER AL MAPA
+// ==========================
+
+
+function volverMapa(){
+
+
+localStorage.setItem(
+"regresoMapa",
+"true"
+);
+
+
+
+window.location.href="../index.html";
+
+
+}
+
+
+
+
+
+
+
+
+// ==========================
+// PARTICULAS DIGITALES
+// ==========================
+
+
+
+const canvas = document.createElement("canvas");
+
+
+document.body.appendChild(canvas);
+
+
+
+const ctx = canvas.getContext("2d");
+
+
+
+canvas.style.position="fixed";
+
+canvas.style.top="0";
+
+canvas.style.left="0";
+
+canvas.style.zIndex="-1";
+
+
+
+
+
+function ajustarCanvas(){
+
+
+canvas.width=window.innerWidth;
+
+
+canvas.height=window.innerHeight;
+
+
+}
+
+
+
+ajustarCanvas();
+
+
+
+window.addEventListener(
+
+"resize",
+
+ajustarCanvas
+
+);
+
+
+
+
+
+
+
+let particulas=[];
+
+
+
+for(let i=0;i<80;i++){
+
+
+particulas.push({
+
+
+x:Math.random()*canvas.width,
+
+
+y:Math.random()*canvas.height,
+
+
+r:Math.random()*2+1,
+
+
+dx:(Math.random()-0.5)*0.5,
+
+
+dy:(Math.random()-0.5)*0.5
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+
+function animar(){
+
+
+
+ctx.clearRect(
+
+0,
+
+0,
+
+canvas.width,
+
+canvas.height
+
+);
+
+
+
+ctx.fillStyle="#00ff99";
+
+
+
+particulas.forEach(function(p){
+
+
+
+ctx.beginPath();
+
+
+
+ctx.arc(
+
+p.x,
+
+p.y,
+
+p.r,
+
+0,
+
+Math.PI*2
+
+);
+
+
+
+ctx.fill();
+
+
+
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+
+
+if(p.x<0 || p.x>canvas.width)
+
+p.dx*=-1;
+
+
+
+if(p.y<0 || p.y>canvas.height)
+
+p.dy*=-1;
+
+
+
+});
+
+
+
+requestAnimationFrame(animar);
+
+
+
+}
+
+
+
+animar();
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>
